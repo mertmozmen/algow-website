@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algow — Dijital Çözüm Ortağınız</title>
+    <meta name="description" content="Algow - Yapay zeka, yazılım geliştirme, sosyal medya yönetimi, kurumsal tasarım ve dijital pazarlama çözümleri.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/star-gold.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== INTRO OVERLAY ========== -->
+    <div id="intro-overlay">
+        <div id="intro-content">
+            <svg id="intro-star" viewBox="0 0 200 200" width="140" height="140">
+                <defs>
+                    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#fff44f"/>
+                        <stop offset="50%" style="stop-color:#ffe600"/>
+                        <stop offset="100%" style="stop-color:#d4a017"/>
+                    </linearGradient>
+                    <filter id="starGlow">
+                        <feGaussianBlur stdDeviation="6" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <path d="M100 0 Q104 96, 200 100 Q104 104, 100 200 Q96 104, 0 100 Q96 96, 100 0 Z"
+                      fill="url(#starGrad)" filter="url(#starGlow)"/>
+            </svg>
+            <div id="intro-text-container" style="display:none;">
+                <h2 id="intro-greeting">Merhaba!</h2>
+                <p id="intro-question">Bugün günün nasıl geçiyor?</p>
+                <div id="intro-buttons">
+                    <button id="btn-good" class="intro-btn intro-btn-good">
+                        <span class="btn-icon">&#9728;</span>
+                        Harika geçiyor!
+                    </button>
+                    <button id="btn-bad" class="intro-btn intro-btn-bad">
+                        <span class="btn-icon">&#9729;</span>
+                        Pek iyi değil...
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Confetti canvas for good response -->
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <!-- ========== FLAPPY BIRD GAME OVERLAY ========== -->
+    <div id="game-overlay" style="display:none;">
+        <div id="game-header">
+            <h3>Seni neşelendirmek için küçük bir oyun hazırladık!</h3>
+            <p>Yıldızımızı engellerin arasından geçir</p>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="game-ui">
+            <div id="game-score">0</div>
+            <div id="game-start-screen">
+                <p>Başlamak için tıkla veya boşluğa bas</p>
+            </div>
+            <div id="game-over-screen" style="display:none;">
+                <h3>Oyun Bitti!</h3>
+                <p>Skor: <span id="final-score">0</span></p>
+                <div class="game-over-buttons">
+                    <button id="btn-retry" class="game-btn">Tekrar Dene</button>
+                    <button id="btn-to-site" class="game-btn game-btn-primary">Siteye Git</button>
+                </div>
+            </div>
+        </div>
+        <button id="btn-close-game" class="close-game-btn" title="Kapat">&times;</button>
+    </div>
+
+    <!-- ========== 3D STAR CANVAS ========== -->
+    <canvas id="star-canvas"></canvas>
+    <div class="star-glow-aura" id="star-glow-aura"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <img src="assets/star-gold.svg" alt="Algow" class="nav-logo-star" width="32" height="32">
+                <span class="nav-logo-text">Algow</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#about" class="nav-link">Hakkımızda</a>
+                <a href="#services" class="nav-link">Hizmetler</a>
+                <a href="#portfolio" class="nav-link">Projeler</a>
+                <a href="#pricing" class="nav-link">Fiyatlandırma</a>
+                <a href="#team" class="nav-link">Ekip</a>
+                <a href="#contact" class="nav-link">İletişim</a>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Bize Ulaşın</button>
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menü">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="section hero-section">
+        <div class="hero-bg-effects">
+            <div class="hero-grid"></div>
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <img src="assets/star-gold.svg" alt="" width="16" height="16">
+                Dijital Dönüşümün Yıldızı
+            </div>
+            <h1 class="hero-title">
+                Markanızı <span class="gradient-text">Dijital Dünyada</span> Zirveye Taşıyoruz
+            </h1>
+            <p class="hero-subtitle">
+                Yapay zeka, yazılım geliştirme, sosyal medya yönetimi ve kurumsal tasarım —
+                tek çatı altında profesyonel dijital çözümler.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#contact" class="btn btn-primary">
+                    Ücretsiz Danışmanlık
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#services" class="btn btn-ghost">Hizmetlerimiz</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-number" data-target="150">0</span>+
+                    <span class="stat-label">Tamamlanan Proje</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number" data-target="50">0</span>+
+                    <span class="stat-label">Mutlu Müşteri</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number" data-target="5">0</span>+
+                    <span class="stat-label">Yıllık Deneyim</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Hakkımızda</span>
+                <h2 class="section-title">Dijital Yolculuğunuzda <span class="gradient-text">Yanınızdayız</span></h2>
+                <p class="section-desc">Algow olarak, markaların dijital dünyada parlak bir şekilde öne çıkmasını sağlıyoruz. Yaratıcılığı teknolojiyle birleştirerek, işletmeniz için benzersiz çözümler üretiyoruz.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <h3>Yenilikçi Vizyon</h3>
+                    <p>En son teknolojileri takip ediyor, markanız için daima en güncel ve etkili çözümleri sunuyoruz.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <h3>Uzman Ekip</h3>
+                    <p>Alanında uzman tasarımcılar, geliştiriciler ve stratejistlerden oluşan ekibimizle projelerinizi hayata geçiriyoruz.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3>Hızlı Teslimat</h3>
+                    <p>Kaliteden ödün vermeden, projelerinizi zamanında ve bütçe dahilinde teslim ediyoruz.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3>Güvenilir Ortaklık</h3>
+                    <p>Proje sonrasında da yanınızda olmaya devam ediyor, sürdürülebilir büyümenizi destekliyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section id="services" class="section services-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Hizmetlerimiz</span>
+                <h2 class="section-title">360° <span class="gradient-text">Dijital Çözümler</span></h2>
+                <p class="section-desc">İşletmenizin her dijital ihtiyacına yanıt veren kapsamlı hizmet yelpazemiz.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-service="ai">
+                    <div class="service-card-glow"></div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5m-4.25-11.396c.251.023.501.05.75.082M5 14.5l-1.703 4.258a1.125 1.125 0 001.052 1.534h15.302a1.125 1.125 0 001.052-1.534L19 14.5m-14 0h14"/>
+                        </svg>
+                    </div>
+                    <h3>Yapay Zeka Çözümleri</h3>
+                    <p>Makine öğrenmesi, doğal dil işleme ve otomasyon çözümleriyle iş süreçlerinizi akıllı hale getiriyoruz.</p>
+                    <ul class="service-features">
+                        <li>Chatbot & Sanal Asistan</li>
+                        <li>Veri Analizi & Tahminleme</li>
+                        <li>Süreç Otomasyonu</li>
+                    </ul>
+                </div>
+                <div class="service-card" data-service="software">
+                    <div class="service-card-glow"></div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+                        </svg>
+                    </div>
+                    <h3>Yazılım Geliştirme</h3>
+                    <p>Web, mobil ve masaüstü uygulamalar geliştirerek dijital altyapınızı güçlendiriyoruz.</p>
+                    <ul class="service-features">
+                        <li>Web Uygulamaları</li>
+                        <li>Mobil Uygulamalar</li>
+                        <li>API & Backend Geliştirme</li>
+                    </ul>
+                </div>
+                <div class="service-card" data-service="social">
+                    <div class="service-card-glow"></div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/>
+                        </svg>
+                    </div>
+                    <h3>Sosyal Medya Yönetimi</h3>
+                    <p>Markanızın sosyal medya varlığını güçlendiriyor, etkileşiminizi artırıyoruz.</p>
+                    <ul class="service-features">
+                        <li>İçerik Stratejisi & Üretimi</li>
+                        <li>Topluluk Yönetimi</li>
+                        <li>Analiz & Raporlama</li>
+                    </ul>
+                </div>
+                <div class="service-card" data-service="design">
+                    <div class="service-card-glow"></div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+                        </svg>
+                    </div>
+                    <h3>Kurumsal Tasarım</h3>
+                    <p>Logo, kurumsal kimlik, ambalaj ve baskı tasarımlarıyla markanıza profesyonel bir görünüm kazandırıyoruz.</p>
+                    <ul class="service-features">
+                        <li>Logo & Marka Kimliği</li>
+                        <li>UI/UX Tasarım</li>
+                        <li>Ambalaj & Baskı Tasarımı</li>
+                    </ul>
+                </div>
+                <div class="service-card" data-service="marketing">
+                    <div class="service-card-glow"></div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+                        </svg>
+                    </div>
+                    <h3>Reklam & Pazarlama</h3>
+                    <p>Google Ads, sosyal medya reklamları ve SEO ile hedef kitlenize ulaşıyor, dönüşümlerinizi artırıyoruz.</p>
+                    <ul class="service-features">
+                        <li>Google & Meta Ads</li>
+                        <li>SEO Optimizasyonu</li>
+                        <li>E-posta Pazarlama</li>
+                    </ul>
+                </div>
+                <div class="service-card" data-service="strategy">
+                    <div class="service-card-glow"></div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5a17.92 17.92 0 01-8.716-2.247m0 0A8.966 8.966 0 013 12c0-1.264.26-2.467.732-3.558"/>
+                        </svg>
+                    </div>
+                    <h3>Dijital Strateji</h3>
+                    <p>Veriye dayalı stratejiler geliştirerek markanızın dijital dönüşümünü planlıyor ve yönetiyoruz.</p>
+                    <ul class="service-features">
+                        <li>Dijital Dönüşüm Danışmanlığı</li>
+                        <li>Marka Stratejisi</li>
+                        <li>Performans Analizi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PORTFOLIO SECTION ========== -->
+    <section id="portfolio" class="section portfolio-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Projelerimiz</span>
+                <h2 class="section-title">Başarı <span class="gradient-text">Hikayelerimiz</span></h2>
+                <p class="section-desc">Müşterilerimiz için gerçekleştirdiğimiz projelerden bazıları.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card portfolio-card-large">
+                    <div class="portfolio-card-bg" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);"></div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-tag">Yapay Zeka</span>
+                        <h3>AI Chatbot Platformu</h3>
+                        <p>E-ticaret firması için geliştirilen, müşteri hizmetlerini %60 otomatize eden yapay zeka chatbotu.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-bg" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);"></div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-tag">Yazılım</span>
+                        <h3>SaaS Yönetim Paneli</h3>
+                        <p>İşletme yönetimi için fullstack SaaS çözümü.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-bg" style="background: linear-gradient(135deg, #1a1a2e 0%, #2d1b69 100%);"></div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-tag">Sosyal Medya</span>
+                        <h3>Moda Markası Kampanyası</h3>
+                        <p>Etkileşimi 3 ayda %400 artıran sosyal medya stratejisi.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-bg" style="background: linear-gradient(135deg, #0c0c1d 0%, #1a0f2e 100%);"></div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-tag">Kurumsal Tasarım</span>
+                        <h3>Startup Marka Kimliği</h3>
+                        <p>Sıfırdan oluşturulan kurumsal kimlik ve tasarım sistemi.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card portfolio-card-large">
+                    <div class="portfolio-card-bg" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);"></div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-tag">Reklam & Pazarlama</span>
+                        <h3>E-Ticaret Growth Projesi</h3>
+                        <p>Google Ads ve SEO entegrasyonu ile aylık geliri %250 artıran dijital pazarlama kampanyası.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRICING SECTION ========== -->
+    <section id="pricing" class="section pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Fiyatlandırma</span>
+                <h2 class="section-title">Şeffaf <span class="gradient-text">Fiyatlandırma</span></h2>
+                <p class="section-desc">İhtiyaçlarınıza uygun esnek paketlerimiz. Her bütçeye özel çözümler.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Başlangıç</h3>
+                        <p class="pricing-desc">Küçük işletmeler için ideal</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">&#8378;</span>
+                        <span class="price-amount">15.000</span>
+                        <span class="price-period">/ay</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Sosyal Medya Yönetimi (2 platform)</li>
+                        <li>Aylık İçerik Planı</li>
+                        <li>Temel SEO Optimizasyonu</li>
+                        <li>Aylık Performans Raporu</li>
+                        <li>E-posta Desteği</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-ghost pricing-btn">Başlayın</a>
+                </div>
+                <div class="pricing-card pricing-card-popular">
+                    <div class="pricing-popular-badge">En Popüler</div>
+                    <div class="pricing-header">
+                        <h3>Profesyonel</h3>
+                        <p class="pricing-desc">Büyüyen markalar için</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">&#8378;</span>
+                        <span class="price-amount">35.000</span>
+                        <span class="price-period">/ay</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Sosyal Medya Yönetimi (4 platform)</li>
+                        <li>Google & Meta Ads Yönetimi</li>
+                        <li>Gelişmiş SEO & İçerik</li>
+                        <li>UI/UX Tasarım Desteği</li>
+                        <li>Haftalık Performans Raporu</li>
+                        <li>Öncelikli Destek</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary pricing-btn">Başlayın</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Kurumsal</h3>
+                        <p class="pricing-desc">Tam kapsamlı çözüm</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">&#8378;</span>
+                        <span class="price-amount">Özel</span>
+                        <span class="price-period">teklif</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Tüm Profesyonel Özellikleri</li>
+                        <li>Yapay Zeka Entegrasyonları</li>
+                        <li>Özel Yazılım Geliştirme</li>
+                        <li>Marka Kimliği & Tasarım</li>
+                        <li>Dijital Strateji Danışmanlığı</li>
+                        <li>7/24 Destek & Dedicated Ekip</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-ghost pricing-btn">İletişime Geçin</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TEAM SECTION ========== -->
+    <section id="team" class="section team-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ekibimiz</span>
+                <h2 class="section-title">Arkamızdaki <span class="gradient-text">Güç</span></h2>
+                <p class="section-desc">Tutkulu profesyonellerden oluşan ekibimizle tanışın.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <div class="team-avatar-placeholder">MO</div>
+                    </div>
+                    <h4>Mert Meriç</h4>
+                    <p class="team-role">Kurucu & CEO</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <div class="team-avatar-placeholder">EK</div>
+                    </div>
+                    <h4>Ekip Üyesi</h4>
+                    <p class="team-role">CTO</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <div class="team-avatar-placeholder">EK</div>
+                    </div>
+                    <h4>Ekip Üyesi</h4>
+                    <p class="team-role">Baş Tasarımcı</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <div class="team-avatar-placeholder">EK</div>
+                    </div>
+                    <h4>Ekip Üyesi</h4>
+                    <p class="team-role">Pazarlama Direktörü</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS SECTION ========== -->
+    <section id="testimonials" class="section testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Referanslar</span>
+                <h2 class="section-title">Müşterilerimiz <span class="gradient-text">Ne Diyor?</span></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"Algow ekibi ile çalışmak harika bir deneyimdi. Sosyal medya stratejimiz sayesinde satışlarımız %200 arttı."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AY</div>
+                        <div>
+                            <strong>Ayşe Y.</strong>
+                            <span>E-Ticaret Markası</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"Yapay zeka chatbot çözümleri müşteri hizmetlerimizi başka bir seviyeye taşıdı. Kesinlikle tavsiye ediyorum."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MK</div>
+                        <div>
+                            <strong>Mehmet K.</strong>
+                            <span>Teknoloji Şirketi CEO'su</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"Kurumsal kimlik çalışmamız muhteşem oldu. Markamız artık çok daha profesyonel bir izlenim bırakıyor."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">ZD</div>
+                        <div>
+                            <strong>Zeynep D.</strong>
+                            <span>Startup Kurucusu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">İletişim</span>
+                <h2 class="section-title">Projenizi <span class="gradient-text">Konuşalım</span></h2>
+                <p class="section-desc">Bir sonraki büyük projeniz için bizimle iletişime geçin. İlk danışmanlık ücretsiz!</p>
+            </div>
+            <div class="contact-grid">
+                <form id="contact-form" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Ad Soyad</label>
+                            <input type="text" id="name" name="name" placeholder="Adınız" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" name="email" placeholder="ornek@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Konu</label>
+                        <select id="subject" name="subject">
+                            <option value="">Hizmet seçin...</option>
+                            <option>Yapay Zeka Çözümleri</option>
+                            <option>Yazılım Geliştirme</option>
+                            <option>Sosyal Medya Yönetimi</option>
+                            <option>Kurumsal Tasarım</option>
+                            <option>Reklam & Pazarlama</option>
+                            <option>Dijital Strateji</option>
+                            <option>Diğer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mesajınız</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Projeniz hakkında bize bilgi verin..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Mesaj Gönder
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </form>
+                <div class="contact-info">
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                        </div>
+                        <div>
+                            <h4>E-posta</h4>
+                            <p>info@algow.net</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                        </div>
+                        <div>
+                            <h4>Konum</h4>
+                            <p>Türkiye</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <h4>Çalışma Saatleri</h4>
+                            <p>Pzt - Cum: 09:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/star-gold.svg" alt="Algow" width="28" height="28">
+                        <span>Algow</span>
+                    </div>
+                    <p>Dijital dünyada markanızın yıldızını parlatalım.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Hızlı Linkler</h4>
+                    <a href="#about">Hakkımızda</a>
+                    <a href="#services">Hizmetler</a>
+                    <a href="#portfolio">Projeler</a>
+                    <a href="#contact">İletişim</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Hizmetler</h4>
+                    <a href="#services">Yapay Zeka</a>
+                    <a href="#services">Yazılım</a>
+                    <a href="#services">Sosyal Medya</a>
+                    <a href="#services">Tasarım</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Takip Edin</h4>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Twitter / X</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Algow. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="game.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
